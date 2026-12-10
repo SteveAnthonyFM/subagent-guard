@@ -37,6 +37,7 @@ When Claude hands a side task to a helper agent (a "subagent"), it can start sev
 - **Limits how many helpers run at once.** Default is 1; you can allow up to 8.
 - **Caps the model helpers may use.** Default is Haiku. A helper that asks for something stronger is stepped down to your cap.
 - **Can turn helpers off completely.** Claude then does everything itself, in one place.
+- **Opens when it's needed.** The pane appears when a helper starts, without taking your cursor out of the message box.
 - **Shows live activity.** A crab for Claude, plus one hatted crab per helper. Each helper's row shows its task, model, what it is doing right now, time and tokens.
 - **Explains what happened.** Click **"N steps taken ›"** (or the task name) for a plain-language summary and a step-by-step list.
 - **Remembers your choices.** "Save as my default" keeps your settings for every new session on that device.
@@ -53,13 +54,13 @@ claude plugin marketplace add SteveAnthonyFM/subagent-guard
 claude plugin install subagent-guard@subagent-guard
 ```
 
-Fully quit and reopen the Claude desktop app. The pane never opens by itself: type `/subagents` whenever you want to see it. Your settings are always visible in the status line under the prompt, and the limits work whether or not the pane is open.
+Fully quit and reopen the Claude desktop app. The pane opens by itself when a helper starts, and you can type `/subagents` to open it any other time. Your settings are always visible in the status line under the prompt, and the limits work whether or not the pane is open.
 
 Works on macOS and Windows (installed and tested on both). Requires a recent version of Claude Code and the Claude desktop app, since it draws a side pane.
 
 ## Use
 
-Just work as you normally do. Open the pane any time with:
+Just work as you normally do. The pane opens when Claude starts a helper. Open it any other time with:
 
 ```
 /subagents
@@ -87,7 +88,7 @@ You can also change things by typing:
 - **It limits helpers that run at the same time, not the total.** You can still have many, one after another.
 - **A helper's own fixed model may not be visible.** If a custom agent pins a stronger model in its own definition, the cap can't always see it.
 - **Token counts appear when a helper finishes.** The live line and step list update as it works.
-- **The pane opens only when you ask.** Type `/subagents`; it does not appear on its own.
+- **The pane opens with a helper, not with a session.** If you close it, it comes back when the next helper starts. A refused helper doesn't open it.
 - **Saved defaults are per device.**
 
 ## Privacy
@@ -108,7 +109,7 @@ claude plugin uninstall subagent-guard@subagent-guard
 ## Troubleshooting
 
 - **`claude` is not recognized.** Install Claude Code (see Install), then open a new terminal window.
-- **No pane appears.** That's expected until you type `/subagents`. If the command isn't found, run `claude plugin list` and check that `subagent-guard` shows "enabled", then restart Claude.
+- **No pane appears.** That's expected until a helper starts or you type `/subagents`. In a narrow terminal window the pane waits until you type it or widen the window. If the command isn't found, run `claude plugin list` and check that `subagent-guard` shows "enabled", then restart Claude.
 - **Clicks need a second try while a helper runs.** The pane redraws once a second while a helper works; if a click doesn't land, click again.
 
 ## For developers

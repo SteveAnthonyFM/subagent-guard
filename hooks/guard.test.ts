@@ -91,3 +91,37 @@ test('save writes the default to the store', async ($, on) => {
 
   expect(out.text).toContain('Saved default: 1 helper at a time, up to Sonnet')
 })
+
+test('opens the pane, without taking the keyboard, when a helper starts', async ($, on) => {
+  mock.clock(on)
+  const opened: { id: string; focus?: true }[] = []
+  on('ui.open', (_$, e) => {
+    opened.push(e)
+
+    return { value: { isPlaced: true } } as never
+  })
+  on('agent.list', () => ({ value: [] }) as never)
+  on('agent.spawn', () => ({ model: 'haiku', agentId: 'new' }))
+  on('ui.status', () => ({ value: undefined }) as never)
+
+  await $.agent.spawn({ prompt: 'x' })
+
+  expect(opened.map(p => p.id)).toEqual(['subagent-guard'])
+  expect(opened[0]?.focus).toBeUndefined()
+})
+
+test('leaves the pane closed when a helper is refused', async ($, on) => {
+  const opened: string[] = []
+  on('ui.open', (_$, e) => {
+    opened.push(e.id)
+
+    return { value: { isPlaced: true } } as never
+  })
+  on('agent.list', () => ({ value: [agent('running')] }) as never)
+  on('agent.spawn', () => ({ model: 'haiku', agentId: 'new' }))
+  on('ui.status', () => ({ value: undefined }) as never)
+
+  await $.agent.spawn({ prompt: 'x' })
+
+  expect(opened).toEqual([])
+})

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.1
+- The pane opens by itself when a helper starts, without taking the keyboard. It still stays closed at the start of a session.
+
 ## 0.2.0
 - The pane no longer opens on its own, at the start of a session or with your first message. Type `/subagents` to open it. The limits and the status line keep working with the pane closed.
 

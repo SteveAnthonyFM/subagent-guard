@@ -192,6 +192,15 @@ const getSelected = async ($: EngineInterface): Promise<string | null> => {
 
   return mem.selected
 }
+// No `focus`: a pane that opens by itself must not take the keyboard from the prompt.
+const showPane = async ($: EngineInterface) => {
+  try {
+    await $.ui.open({ id: PANE, title: 'Helper Agent Safeguard' })
+  } catch {
+    // a pane that cannot open must never get in the way of the helper
+  }
+}
+
 const showDetail = async ($: EngineInterface, id: string) => {
   mem.selected = id
   try {
@@ -426,6 +435,7 @@ export const register: Register = on => {
           await putRuns($, [...runs.filter(r => r.id !== id), run].slice(-24))
         })
         watch($)
+        await showPane($)
       }
 
       return started
@@ -481,7 +491,7 @@ export const register: Register = on => {
 
     if (args === '') {
       // The pane may still be seating itself when open() answers, so never report failure here.
-      await $.ui.open({ id: PANE, title: 'Helper Agent Safeguard' })
+      await showPane($)
       const s = await getSettings($)
 
       return {
